@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('soldes', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedSmallInteger('annee');
+            $table->unsignedSmallInteger('jours_alloues')->default(30);
+            $table->unsignedSmallInteger('jours_restants');
+
+            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
+
+            // un seul solde par employe et par annee
+            $table->unique(['user_id', 'annee']);
+            
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('soldes');
+    }
+};
