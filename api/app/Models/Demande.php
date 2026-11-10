@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Demande extends Model
+{
+    protected $fillable = ['objet', 'description', 'statut', 'date_debut', 'date_fin', 'quantite', 'montant_estime', 'urgence', 'piece_jointe', 'demandeur_id', 'type_demande_id',];
+
+    protected $casts = [
+        'date_debut' => 'date',
+        'date_fin' => 'date',
+    ];
+
+    public function demandeur() {
+        return $this->belongsTo(User::class, 'demandeur_id');
+    }
+
+    public function type() {
+        return $this->belongsTo(TypeDemande::class, 'type_demande_id');
+    }
+
+    public function historiques() {
+        return $this->hasMany(Historique::class);
+    }
+
+    public function notifications() {
+        return $this->hasMany(Notification::class);
+    }
+}

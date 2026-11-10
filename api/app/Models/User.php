@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['nom', 'prenom', 'email', 'password', 'role', 'actif', 'service_id', 'responsable_id'])]
+#[Hidden(['password'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -25,8 +25,45 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
+            'actif' => 'boolean',
             'password' => 'hashed',
         ];
+    }
+
+         // LES RELATIONS 
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    public function responsable()
+    {
+        return $this->belongsTo(User::class, 'responsable_id');
+    }
+
+    public function collaborateurs()
+    {
+        return $this->hasMany(User::class, 'responsable_id');
+    }
+
+    public function demandes()
+    {
+        return $this->hasMany(Demande::class, 'demandeur_id');
+    }
+
+    public function decisions()
+    {
+        return $this->hasMany(Historique::class, 'auteur_id');
+    }
+
+    public function soldes()
+    {
+        return $this->hasMany(Solde::class);
+    }
+
+    public function notificationsRecues()
+    {
+        return $this->hasMany(Notification::class, 'destinataire_id');
     }
 }
