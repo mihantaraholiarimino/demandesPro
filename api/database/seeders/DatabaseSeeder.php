@@ -2,24 +2,40 @@
 
 namespace Database\Seeders;
 
+use App\Models\Service;
+use App\Models\TypeDemande;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $info = Service::create(['nom' => 'Informatique']);
+        Service::create(['nom' => 'Comptabilité']);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        foreach (['Congé', 'Matériel', 'Panne', 'Achat'] as $libelle) {
+            TypeDemande::create(['libelle' => $libelle]);
+        }
+
+        $admin = User::create([
+            'nom' => 'Rakoto', 'prenom' => 'Jean',
+            'email' => 'admin@demandespro.mg', 'password' => 'password123',
+            'role' => 'administrateur', 'service_id' => $info->id,
+        ]);
+
+        $responsable = User::create([
+            'nom' => 'Rabe', 'prenom' => 'Naly',
+            'email' => 'responsable@demandespro.mg', 'password' => 'password123',
+            'role' => 'responsable', 'service_id' => $info->id,
+            'responsable_id' => $admin->id,
+        ]);
+
+        User::create([
+            'nom' => 'Hery', 'prenom' => 'Rina',
+            'email' => 'employe@demandespro.mg', 'password' => 'password123',
+            'role' => 'employe', 'service_id' => $info->id,
+            'responsable_id' => $responsable->id,
         ]);
     }
 }
