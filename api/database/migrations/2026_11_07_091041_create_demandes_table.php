@@ -26,7 +26,7 @@ return new class extends Migration
             $table->string('piece_jointe', 255)->nullable();
 
             $table->foreignId('demandeur_id')->constrained('users')->restrictOnDelete();
-            $table->foreignId('type_demandeur_id')->constrained('type_demandes')->restrictOnDelete();
+            $table->foreignId('type_demande_id')->constrained('type_demandes')->restrictOnDelete();
 
 
             $table->timestamps();
