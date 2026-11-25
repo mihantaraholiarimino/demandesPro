@@ -9,8 +9,8 @@ class Demande extends Model
     protected $fillable = ['objet', 'description', 'statut', 'date_debut', 'date_fin', 'quantite', 'montant_estime', 'urgence', 'piece_jointe', 'demandeur_id', 'type_demande_id',];
 
     protected $casts = [
-        'date_debut' => 'date',
-        'date_fin' => 'date',
+        'date_debut' => 'date:Y-m-d',
+        'date_fin' => 'date:Y-m-d',
     ];
 
     public function demandeur() {

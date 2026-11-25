@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Demande;
 use Illuminate\Support\Facades\DB;
+use App\Models\TypeDemande;
 
 class DemandeController extends Controller
 {
@@ -19,19 +20,41 @@ class DemandeController extends Controller
         return response()->json($demandes);
     }
 
-        public function store(Request $request)
+         public function store(Request $request)
     {
+        // 1. Les champs communs à tous les types
         $donnees = $request->validate([
             'type_demande_id' => ['required', 'exists:type_demandes,id'],
             'objet' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:500'],
-            'date_debut' => ['required', 'date'],
-            'date_fin' => ['required', 'date', 'after_or_equal:date_debut'],
         ]);
 
-        $demande = DB::transaction(function () use ($request, $donnees) {
+        // 2. Les champs propres au type choisi
+        $type = TypeDemande::findOrFail($donnees['type_demande_id']);
+
+        $specifiques = match ($type->libelle) {
+            'Congé' => $request->validate([
+                'date_debut' => ['required', 'date'],
+                'date_fin' => ['required', 'date', 'after_or_equal:date_debut'],
+            ]),
+            'Matériel' => $request->validate([
+                'quantite' => ['required', 'integer', 'min:1'],
+            ]),
+            'Panne' => $request->validate([
+                'urgence' => ['required', 'in:faible,moyenne,haute'],
+            ]),
+            'Achat' => $request->validate([
+                'quantite' => ['required', 'integer', 'min:1'],
+                'montant_estime' => ['required', 'numeric', 'min:0'],
+            ]),
+            default => [],
+        };
+
+        // 3. Créer la demande et sa première ligne d'historique, ensemble
+        $demande = DB::transaction(function () use ($request, $donnees, $specifiques) {
             $demande = Demande::create([
                 ...$donnees,
+                ...$specifiques, // les deux tabelaux sont fusionnés
                 'statut' => 'brouillon',
                 'demandeur_id' => $request->user()->id,
             ]);
