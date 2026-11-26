@@ -101,4 +101,24 @@ class DemandeController extends Controller
 
         return response()->json($demande->load('type'));
     }
+
+        public function annuler(Request $request, Demande $demande)
+    {
+        Gate::authorize('annuler', $demande);
+
+        if (! in_array($demande->statut, ['brouillon', 'en_attente'])) {
+            return response()->json(['message' => 'Cette demande ne peut plus être annulée.'], 422);
+        }
+
+        DB::transaction(function () use ($request, $demande) {
+            $demande->update(['statut' => 'annulee']);
+
+            $demande->historiques()->create([
+                'nouveau_statut' => 'annulee',
+                'auteur_id' => $request->user()->id,
+            ]);
+        });
+
+        return response()->json($demande->load('type'));
+    }
 }

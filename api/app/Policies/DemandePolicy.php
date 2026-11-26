@@ -16,4 +16,9 @@ class DemandePolicy
     {
         return $user->id === $demande->demandeur_id;
     }
+
+        public function annuler(User $user, Demande $demande): bool
+    {
+        return $user->id === $demande->demandeur_id;
+    }
 }
