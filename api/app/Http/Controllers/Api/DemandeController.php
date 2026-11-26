@@ -81,4 +81,24 @@ class DemandeController extends Controller
             'historiques' => fn ($requete) => $requete->orderBy('id')->with('auteur'),
         ]));
     }
+
+        public function soumettre(Request $request, Demande $demande)
+    {
+        Gate::authorize('soumettre', $demande);
+
+        if ($demande->statut !== 'brouillon') {
+            return response()->json(['message' => 'Seul un brouillon peut être soumis.'], 422);
+        }
+
+        DB::transaction(function () use ($request, $demande) {
+            $demande->update(['statut' => 'en_attente']);
+
+            $demande->historiques()->create([
+                'nouveau_statut' => 'en_attente',
+                'auteur_id' => $request->user()->id,
+            ]);
+        });
+
+        return response()->json($demande->load('type'));
+    }
 }

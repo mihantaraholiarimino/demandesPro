@@ -11,4 +11,9 @@ class DemandePolicy
     {
         return $user->id === $demande->demandeur_id;
     }
+
+        public function soumettre(User $user, Demande $demande): bool
+    {
+        return $user->id === $demande->demandeur_id;
+    }
 }
