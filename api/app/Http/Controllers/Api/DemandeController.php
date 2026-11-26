@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Demande;
 use Illuminate\Support\Facades\DB;
 use App\Models\TypeDemande;
+use Illuminate\Support\Facades\Gate;
 
 class DemandeController extends Controller
 {
@@ -68,5 +69,16 @@ class DemandeController extends Controller
         });
 
         return response()->json($demande->load('type'), 201);
+    }
+
+        public function show(Demande $demande)
+    {
+        Gate::authorize('view', $demande);
+
+        return response()->json($demande->load([
+            'type',
+            'demandeur',
+            'historiques' => fn ($requete) => $requete->orderBy('id')->with('auteur'),
+        ]));
     }
 }

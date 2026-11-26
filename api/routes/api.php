@@ -11,5 +11,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/demandes', [DemandeController::class, 'index']);
     Route::post('/demandes', [DemandeController::class, 'store']);
+    Route::get('/demandes/{demande}', [DemandeController::class, 'show']);
 
 });
