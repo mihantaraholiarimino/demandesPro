@@ -172,4 +172,30 @@ class DemandeController extends Controller
 
         return response()->json($demande->load('type', 'demandeur'));
     }
+
+        public function refuser(Request $request, Demande $demande)
+    {
+        Gate::authorize('traiter', $demande);
+
+        if ($demande->statut !== 'en_attente') {
+            return response()->json(['message' => 'Seule une demande en attente peut être traitée.'], 422);
+        }
+
+        $donnees = $request->validate(
+            ['commentaire' => ['required', 'string', 'max:500']],
+            ['commentaire.required' => 'Un commentaire est obligatoire pour refuser une demande.']
+        );
+
+        DB::transaction(function () use ($request, $demande, $donnees) {
+            $demande->update(['statut' => 'refusee']);
+
+            $demande->historiques()->create([
+                'nouveau_statut' => 'refusee',
+                'commentaire' => $donnees['commentaire'],
+                'auteur_id' => $request->user()->id,
+            ]);
+        });
+
+        return response()->json($demande->load('type', 'demandeur'));
+    }
 }
