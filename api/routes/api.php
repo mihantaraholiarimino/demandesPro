@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\DemandeController;
+use App\Http\Controllers\Api\SoldeController;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
@@ -17,5 +18,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/demandes-a-traiter', [DemandeController::class, 'aTraiter']);
     Route::post('/demandes/{demande}/valider', [DemandeController::class, 'valider']);
     Route::post('/demandes/{demande}/refuser', [DemandeController::class, 'refuser']);
+
+    Route::get('/mon-solde', [SoldeController::class, 'monSolde']);
 
 });

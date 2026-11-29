@@ -67,4 +67,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Notification::class, 'destinataire_id');
     }
+
+        public function solde(int $annee): Solde
+    {
+        return $this->soldes()->firstOrCreate(
+            ['annee' => $annee],
+            ['jours_alloues' => 30, 'jours_restants' => 30],
+        );
+    }
 }
