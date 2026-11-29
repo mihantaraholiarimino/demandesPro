@@ -28,4 +28,13 @@ class Demande extends Model
     public function notifications() {
         return $this->hasMany(Notification::class);
     }
+
+        public function nombreDeJours(): ?int
+    {
+        if (! $this->date_debut || ! $this->date_fin) {
+            return null;
+        }
+
+        return (int) $this->date_debut->diffInDays($this->date_fin) + 1;
+    }
 }

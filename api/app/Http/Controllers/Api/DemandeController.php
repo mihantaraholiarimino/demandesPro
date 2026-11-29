@@ -148,7 +148,7 @@ class DemandeController extends Controller
         return response()->json($demandes);
     }
 
-        public function valider(Request $request, Demande $demande)
+         public function valider(Request $request, Demande $demande)
     {
         Gate::authorize('traiter', $demande);
 
@@ -160,7 +160,26 @@ class DemandeController extends Controller
             'commentaire' => ['nullable', 'string', 'max:500'],
         ]);
 
-        DB::transaction(function () use ($request, $demande, $donnees) {
+        // RG14 et RG15 : un congé consomme le solde de l'employé
+        $solde = null;
+        $jours = 0;
+
+        if ($demande->type->libelle === 'Congé') {
+            $jours = $demande->nombreDeJours();
+            $solde = $demande->demandeur->solde($demande->date_debut->year);
+
+            if ($jours > $solde->jours_restants) {
+                return response()->json([
+                    'message' => "Solde insuffisant : {$jours} jours demandés, {$solde->jours_restants} jours restants.",
+                ], 422);
+            }
+        }
+
+        DB::transaction(function () use ($request, $demande, $donnees, $solde, $jours) {
+            if ($solde) {
+                $solde->decrement('jours_restants', $jours);
+            }
+
             $demande->update(['statut' => 'validee']);
 
             $demande->historiques()->create([
@@ -198,4 +217,6 @@ class DemandeController extends Controller
 
         return response()->json($demande->load('type', 'demandeur'));
     }
+
+    
 }
