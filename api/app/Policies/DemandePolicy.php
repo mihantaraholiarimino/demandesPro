@@ -38,4 +38,29 @@ class DemandePolicy
     {
         return in_array($user->role, ['responsable', 'administrateur']);
     }
+
+        public function traiter(User $user, Demande $demande): bool
+    {
+        // RG10 : on ne traite pas sa propre demande
+        if ($user->id === $demande->demandeur_id) {
+            return false;
+        }
+
+        // RG22 : un brouillon n'est pas encore soumis
+        if ($demande->statut === 'brouillon') {
+            return false;
+        }
+
+        $demandeur = $demande->demandeur;
+
+        // Le demandeur fait partie de mon équipe
+        if ($user->id === $demandeur->responsable_id) {
+            return true;
+        }
+
+        // L'administrateur traite les demandes des responsables (RG19)
+        // et celles des personnes sans responsable (RG21)
+        return $user->role === 'administrateur'
+            && ($demandeur->role === 'responsable' || $demandeur->responsable_id === null);
+    }
 }

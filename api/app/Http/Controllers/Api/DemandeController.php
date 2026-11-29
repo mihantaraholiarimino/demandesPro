@@ -147,4 +147,29 @@ class DemandeController extends Controller
 
         return response()->json($demandes);
     }
+
+        public function valider(Request $request, Demande $demande)
+    {
+        Gate::authorize('traiter', $demande);
+
+        if ($demande->statut !== 'en_attente') {
+            return response()->json(['message' => 'Seule une demande en attente peut être traitée.'], 422);
+        }
+
+        $donnees = $request->validate([
+            'commentaire' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        DB::transaction(function () use ($request, $demande, $donnees) {
+            $demande->update(['statut' => 'validee']);
+
+            $demande->historiques()->create([
+                'nouveau_statut' => 'validee',
+                'commentaire' => $donnees['commentaire'] ?? null,
+                'auteur_id' => $request->user()->id,
+            ]);
+        });
+
+        return response()->json($demande->load('type', 'demandeur'));
+    }
 }
