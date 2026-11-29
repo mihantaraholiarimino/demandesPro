@@ -33,4 +33,9 @@ class DemandePolicy
     {
         return $user->id === $demande->demandeur_id;
     }
+
+        public function aTraiter(User $user): bool
+    {
+        return in_array($user->role, ['responsable', 'administrateur']);
+    }
 }

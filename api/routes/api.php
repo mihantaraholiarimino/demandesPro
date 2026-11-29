@@ -14,5 +14,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/demandes/{demande}', [DemandeController::class, 'show']);
     Route::post('/demandes/{demande}/soumettre', [DemandeController::class, 'soumettre']);
     Route::post('/demandes/{demande}/annuler', [DemandeController::class, 'annuler']);
+    Route::get('/demandes-a-traiter', [DemandeController::class, 'aTraiter']);
 
 });

@@ -121,4 +121,30 @@ class DemandeController extends Controller
 
         return response()->json($demande->load('type'));
     }
+
+        public function aTraiter(Request $request)
+    {
+        Gate::authorize('aTraiter', Demande::class);
+
+        $user = $request->user();
+
+        $demandes = Demande::query()
+            ->where('statut', 'en_attente')
+            ->where('demandeur_id', '!=', $user->id)
+            ->whereHas('demandeur', function ($demandeur) use ($user) {
+                $demandeur->where(function ($cas) use ($user) {
+                    $cas->where('responsable_id', $user->id);
+
+                    if ($user->role === 'administrateur') {
+                        $cas->orWhere('role', 'responsable')
+                            ->orWhereNull('responsable_id');
+                    }
+                });
+            })
+            ->with(['type', 'demandeur'])
+            ->oldest()
+            ->paginate(10);
+
+        return response()->json($demandes);
+    }
 }
