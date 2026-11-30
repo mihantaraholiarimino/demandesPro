@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\DemandeController;
 use App\Http\Controllers\Api\SoldeController;
+use App\Http\Controllers\Api\NotificationController;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
@@ -20,5 +21,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/demandes/{demande}/refuser', [DemandeController::class, 'refuser']);
 
     Route::get('/mon-solde', [SoldeController::class, 'monSolde']);
+
+    Route::get('/notifications', [NotificationController::class, 'index']);
+
+    Route::post('/notifications/tout-lire', [NotificationController::class, 'toutLire']);
+    Route::post('/notifications/{notification}/lue', [NotificationController::class, 'marquerLue']);
 
 });

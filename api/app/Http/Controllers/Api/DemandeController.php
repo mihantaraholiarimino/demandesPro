@@ -8,9 +8,16 @@ use App\Models\Demande;
 use Illuminate\Support\Facades\DB;
 use App\Models\TypeDemande;
 use Illuminate\Support\Facades\Gate;
+use App\Services\NotificationService;
 
 class DemandeController extends Controller
+
 {
+        public function __construct(private NotificationService $notifications)
+    {
+    }
+
+
     public function index(Request $request)
     {
         $demandes = $request->user()->demandes()
@@ -97,10 +104,13 @@ class DemandeController extends Controller
                 'nouveau_statut' => 'en_attente',
                 'auteur_id' => $request->user()->id,
             ]);
+            $this->notifications->demandeSoumise($demande); 
         });
+
 
         return response()->json($demande->load('type'));
     }
+
 
         public function annuler(Request $request, Demande $demande)
     {
@@ -187,6 +197,8 @@ class DemandeController extends Controller
                 'commentaire' => $donnees['commentaire'] ?? null,
                 'auteur_id' => $request->user()->id,
             ]);
+
+            $this->notifications->demandeTraitee($demande); 
         });
 
         return response()->json($demande->load('type', 'demandeur'));
@@ -213,6 +225,7 @@ class DemandeController extends Controller
                 'commentaire' => $donnees['commentaire'],
                 'auteur_id' => $request->user()->id,
             ]);
+            $this->notifications->demandeTraitee($demande);
         });
 
         return response()->json($demande->load('type', 'demandeur'));
