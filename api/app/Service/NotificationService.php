@@ -5,7 +5,8 @@ namespace App\Services;
 use App\Models\Demande;
 use App\Models\Notification;
 use App\Models\User;
-
+use App\Mail\NotificationDemandeMail;
+use Illuminate\Support\Facades\Mail;
 class NotificationService
 {
     // RG16 : prévenir ceux qui doivent traiter la demande
@@ -43,12 +44,19 @@ class NotificationService
         );
     }
 
-    private function envoyer(User $destinataire, Demande $demande, string $message): void
+        private function envoyer(User $destinataire, Demande $demande, string $message): void
     {
         Notification::create([
             'message' => $message,
             'destinataire_id' => $destinataire->id,
             'demande_id' => $demande->id,
         ]);
+
+        // Un email qui échoue ne doit pas bloquer l'action métier
+        try {
+            Mail::to($destinataire->email)->send(new NotificationDemandeMail($message, $demande));
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }
