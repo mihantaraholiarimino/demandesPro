@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\DemandeController;
 use App\Http\Controllers\Api\SoldeController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\TypeDemandeController;
+use App\Http\Controllers\Api\StatistiqueController;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
@@ -27,4 +29,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/notifications/tout-lire', [NotificationController::class, 'toutLire']);
     Route::post('/notifications/{notification}/lue', [NotificationController::class, 'marquerLue']);
 
+    Route::get('/types-demande', [TypeDemandeController::class, 'index']);
+
+    Route::get('/statistiques', [StatistiqueController::class, 'index']);
 });
