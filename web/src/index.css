@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleurs de la marque */
+  --color-primary: #1e4bb8;
+  --color-primary-soft: #e8f0fb;
+
+  /* Fond, texte, bordures */
+  --color-page: #f7f8fc;
+  --color-ink: #1b2540;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+
+  /* Couleurs sémantiques (badges) */
+  --color-info: #1d4ed8;
+  --color-info-soft: #e8f0fe;
+  --color-attente: #b45309;
+  --color-attente-soft: #fef3c7;
+  --color-succes: #15803d;
+  --color-succes-soft: #dcfce7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-neutre: #475569;
+  --color-neutre-soft: #f1f5f9;
+}
