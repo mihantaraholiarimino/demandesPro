@@ -11,6 +11,23 @@ Plateforme web de gestion des demandes internes en entreprise (congés, matérie
 - Solde de congés, notifications et emails
 - Tableau de bord et affichage adapté au mobile
 
+## Aperçu
+
+### Connexion
+![Page de connexion](docs/captures/01-connexion.png)
+
+### Tableau de bord
+![Tableau de bord](docs/captures/02-tableau-de-bord.png)
+
+### Nouvelle demande
+![Formulaire de nouvelle demande](docs/captures/03-nouvelle-demande.png)
+
+### Détail et historique
+![Détail d'une demande](docs/captures/04-detail-historique.png)
+
+### Demandes à traiter
+![Demandes à traiter](docs/captures/05-demandes-a-traiter.png)
+
 ## Technologies
 
 - API : Laravel 13, Sanctum, MySQL
