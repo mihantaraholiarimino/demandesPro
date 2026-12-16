@@ -40,6 +40,8 @@ Prérequis : PHP 8.3+, Composer, Node.js 22, MySQL.
 
 Créez d'abord une base MySQL vide nommée `demandespro`.
 
+Sous l'invite de commandes Windows (CMD), remplacez `cp` par `copy`.
+
 ### API
 
 ```bash
