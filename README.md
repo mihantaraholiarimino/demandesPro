@@ -1,0 +1,64 @@
+# DemandesPro
+
+Plateforme web de gestion des demandes internes en entreprise (congés, matériel, panne informatique, achat) avec un circuit de validation.
+
+## Fonctionnalités
+
+- Connexion sécurisée et rôles : employé, responsable, administrateur
+- Création, soumission et annulation d'une demande
+- Validation ou refus par le responsable ou l'administrateur
+- Historique de chaque demande
+- Solde de congés, notifications et emails
+- Tableau de bord et affichage adapté au mobile
+
+## Technologies
+
+- API : Laravel 13, Sanctum, MySQL
+- Front : React, Vite, Tailwind CSS
+- Conception : MERISE et UML
+
+## Installation
+
+Prérequis : PHP 8.3+, Composer, Node.js 22, MySQL.
+
+Créez d'abord une base MySQL vide nommée `demandespro`.
+
+### API
+
+```bash
+cd api
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+Si nécessaire, adaptez les identifiants MySQL dans `.env` avant la migration.
+
+### Front (dans un second terminal)
+
+```bash
+cd web
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Ouvrez ensuite http://localhost:5173.
+
+## Comptes de démonstration
+
+Mot de passe : `password123` (usage local uniquement).
+
+| Rôle | Email |
+|---|---|
+| Administrateur | admin@demandespro.mg |
+| Responsable | responsable@demandespro.mg |
+| Employé | employe@demandespro.mg |
+
+En local, les emails ne sont pas envoyés : ils sont écrits dans `api/storage/logs/laravel.log`.
+
+## Perspectives
+
+- Réinitialisation du mot de passe oublié
