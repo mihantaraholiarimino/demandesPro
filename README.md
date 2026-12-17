@@ -11,6 +11,9 @@ Plateforme web de gestion des demandes internes en entreprise (congés, matérie
 - Solde de congés, notifications et emails
 - Tableau de bord et affichage adapté au mobile
 
+## Démonstration
+https://github.com/user-attachments/assets/8dc846ed-0014-4296-843e-59371b8c074b
+
 ## Aperçu
 
 ### Connexion
